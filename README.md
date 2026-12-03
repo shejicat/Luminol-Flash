@@ -196,6 +196,8 @@ python3 tools/run_qemu_suite.py --only flash
 
 ## 七、预编译产物与开源协议
 
-- **上游合入状态**：本插件已通过 PR #16 正式合入 [LumiMod/Luminol](https://github.com/LumiMod/Luminol) 主线，并在 PR #23（by `huaimin233`）升级至 **`v0.9.1`**（解耦跳闪与对焦距离开关、移除 DFD 帧率档位、新增机内「使用说明」帮助页）；也可直接下载本仓库 [`release/flash.s5p`](release/flash.s5p) 放入 SD 卡 `\MODS\flash.s5p` 并在 `\MODS\LIST.TXT` 中新增 `flash.s5p` 使用。
+- **上游合入状态**：本插件已通过 PR #16 正式合入 [LumiMod/Luminol](https://github.com/LumiMod/Luminol) 主线，并在 PR #23（by `huaimin233`）升级至 `v0.9.1`（解耦跳闪与对焦距离开关、移除 DFD 帧率档位、新增机内「使用说明」帮助页）。
+- **本仓库版本**：已同步主线 **`v0.9.6`**（2026-12-03），相对 `v0.9.1` 的主要变化：表驱动 TTL 资格判定与解锁/幂等复位（`tb_eval_eligible_code` / `tb_is_ttl_eligible` / `tb_is_locked` / `tb_unlock` / `tb_pipeline_idle` / `tb_resend_cached_power`）、连拍 Hook 批量装卸（`burst_hooks_sync`）、Fn2 物理主分发 Hook（`fn2_phys_main_hook`）、UART 轮询 Hook（`mb_hook_uart_poll`）与 TTL burst 设置（`fl_set_ttl_burst`）。当前产物：`release/flash.s5p`（`18,588 B`，`CRC32 0x7F58F7B3`，Gate 3 + Unicorn `FAIL=0 WARN=0`）。
+- 也可直接下载本仓库 [`release/flash.s5p`](release/flash.s5p) 放入 SD 卡 `\MODS\flash.s5p` 并在 `\MODS\LIST.TXT` 中新增 `flash.s5p` 使用（校验见 [`release/SHA256SUMS.txt`](release/SHA256SUMS.txt)）。
 - **开源协议**：本项目基于 **MIT License** 开源，详见 [`LICENSE`](LICENSE)。
 - 本项目与 Panasonic Corporation 无任何官方关联，请自行承担刷机与使用第三方插件的风险。
